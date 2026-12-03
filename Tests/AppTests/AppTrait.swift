@@ -20,7 +20,7 @@ struct AppTrait: TestTrait, SuiteTrait, TestScoping {
     func provideScope(
         for test: Test, testCase: Test.Case?, performing function: @Sendable @concurrent () async throws -> Void
     ) async throws {
-        {{#fluent}}try await VaporTesting::withApp { application in
+        {{#fluent}}try await VaporTesting::withApp{{#leaf}}(services: makeServices(environment: .testing)){{/leaf}} { application in
             let databases = Databases(threadPool: .singleton, on: .singletonMultiThreadedEventLoopGroup)
             {{#fluent.db.is_postgres}}let databaseConfig = application.configReader.scoped(to: "database")
             databases.use(
@@ -64,7 +64,7 @@ struct AppTrait: TestTrait, SuiteTrait, TestScoping {
                     }
                 }
             }
-        }{{/fluent}}{{^fluent}}try await VaporTesting::withApp(configure: configure) { application in
+        }{{/fluent}}{{^fluent}}try await VaporTesting::withApp({{#leaf}}services: makeServices(environment: .testing), {{/leaf}}configure: configure) { application in
             try await $_application.withValue(application) {
                 try await function()
             }
