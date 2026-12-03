@@ -14,7 +14,7 @@ let package = Package(
         // 📖 API package for reading configuration.
         .package(url: "https://github.com/apple/swift-configuration.git", from: "1.2.2"),{{#leaf}}
         // 🍃 Leaf templates for Vapor.
-        .package(url: "https://github.com/vapor/leaf.git", branch: "main"),{{/leaf}}{{#fluent}}
+        .package(url: "https://github.com/vapor/leaf.git", from: "5.0.0-beta.1"),{{/leaf}}{{#fluent}}
         // 🗄 An ORM for SQL and NoSQL databases.
         .package(url: "https://github.com/vapor/fluent-kit.git", from: "1.56.0"),
         // {{fluent.db.emoji}} Fluent driver for {{fluent.db.module}}.
