@@ -1,7 +1,8 @@
 {{#fluent}}import Configuration
 import FluentKit
 import Fluent{{fluent.db.module}}Driver
-import NIOSSL
+{{/fluent}}{{#leaf}}import Leaf
+{{/leaf}}{{#fluent}}import NIOSSL
 {{/fluent}}import Vapor
 
 /// configures your application
@@ -47,3 +48,9 @@ func configure(_ app: Application) async throws {
     // register routes
     try await routes(app{{#fluent}}, databases: databases{{/fluent}})
 }
+{{#leaf}}
+
+func makeServices(environment: Environment) -> Application.ServiceConfiguration {
+    .init(viewRenderer: .provided(LeafViewRenderer(environment: environment)))
+}
+{{/leaf}}

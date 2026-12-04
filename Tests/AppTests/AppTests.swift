@@ -16,9 +16,20 @@ struct {{name}}Tests {
         try await app.testing { client in
             let res = try await client.get("/hello")
             #expect(res.status == .ok)
-            #expect(res.body.string == "Hello, world!")
+            try #expect(await res.body.requireString() == "Hello, world!")
         }
-    }{{#fluent}}
+    }{{#leaf}}
+
+    @Test("Render the Leaf index")
+    func leafIndex() async throws {
+        try await app.testing { client in
+            let res = try await client.get("/")
+            #expect(res.status == .ok)
+            #expect(res.headers.contentType == .html)
+            let body = try await res.body.requireString()
+            #expect(body.contains("<h1>Hello Vapor!</h1>"))
+        }
+    }{{/leaf}}{{#fluent}}
 
     @Test("Getting all the Todos")
     func getAllTodos() async throws {

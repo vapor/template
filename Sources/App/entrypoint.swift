@@ -13,7 +13,8 @@ enum Entrypoint {
             ])
             ConsoleLogger.bootstrapWithConfigReader(config: config)
 
-            let app = try Application(configReader: config)
+            {{#leaf}}let environment = try Environment.detect(from: config)
+            let app = try Application(environment, configReader: config, services: makeServices(environment: environment)){{/leaf}}{{^leaf}}let app = try Application(configReader: config){{/leaf}}
             do {
                 try await configure(app)
                 try await app.run()

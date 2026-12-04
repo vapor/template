@@ -72,10 +72,9 @@ jobs:
           - '--fluent.db mysql'
           - '--fluent.db postgres'
           - '--fluent.db sqlite'
-        # leafflags:
-          # TODO: Add them back when Leaf is supported
-          # - '--leaf'
-          # - '--no-leaf'
+        leafflags:
+          - '--leaf'
+          - '--no-leaf'
         include:
           - fluentflags: '--fluent.db mysql'
             dbhostname: mysql
@@ -117,7 +116,7 @@ jobs:
           toolbox/vapor new template-test \
             --template "${CLONE_URL}" --branch "${HEAD_REF}" \
             --no-commit -o template-test \
-            ${{ matrix.fluentflags }}
+            ${{ matrix.fluentflags }} ${{ matrix.leafflags }}
       - name: Read swift-format config file
         # The template currently does not provide a `.swift-format` file, so we use the one from `vapor/contributing`.
         # If we later add a `.swift-format` file to the template, that file will be used instead.
@@ -149,10 +148,9 @@ jobs:
           - '--fluent.db mysql'
           - '--fluent.db postgres'
           - '--fluent.db sqlite'
-        # leafflags:
-          # TODO: Add them back when Leaf is supported
-          # - '--leaf'
-          # - '--no-leaf'
+        leafflags:
+          - '--leaf'
+          - '--no-leaf'
     needs: cache-toolbox
     runs-on: ubuntu-latest
     steps:
@@ -170,6 +168,6 @@ jobs:
           toolbox/vapor new template-test \
             --template "${CLONE_URL}" --branch "${HEAD_REF}" \
             --no-commit -o template-test \
-            ${{ matrix.fluentflags }}
+            ${{ matrix.fluentflags }} ${{ matrix.leafflags }}
       - name: Build Docker container
         run: docker compose --project-directory template-test build
