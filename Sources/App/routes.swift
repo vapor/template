@@ -1,9 +1,11 @@
-{{#fluent}}import Fluent
-{{/fluent}}import Vapor
+{{#fluent}}import FluentKit
+{{/fluent}}import RoutingKit
+import Vapor
 
-func routes(_ app: Application) throws {
-    {{#leaf}}app.get { req async throws in
-        try await req.view.render("index", ["title": "Hello Vapor!"])
+func routes(_ app: Application{{#fluent}}, databases: Databases{{/fluent}}) async throws {
+    {{#leaf}}let renderer = app.viewRenderer
+    app.get { _ in
+        try await renderer.render("index", ["title": "Hello Vapor!"])
     }{{/leaf}}{{^leaf}}app.get { req async in
         "It works!"
     }{{/leaf}}
@@ -12,5 +14,5 @@ func routes(_ app: Application) throws {
         "Hello, world!"
     }{{#fluent}}
 
-    try app.register(collection: TodoController()){{/fluent}}
+    try await app.register(collection: TodoController(databases: databases)){{/fluent}}
 }
